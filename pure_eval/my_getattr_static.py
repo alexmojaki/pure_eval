@@ -22,7 +22,7 @@ def _check_class(klass, attr):
     for entry in _static_getmro(klass):
         if _shadowed_dict(type(entry)) is _sentinel:
             try:
-                return entry.__dict__[attr]
+                return type.__dict__['__dict__'].__get__(entry)[attr]
             except KeyError:
                 pass
         else:
@@ -103,7 +103,7 @@ def getattr_static(obj, attr):
         for entry in _static_getmro(type(klass)):
             if _shadowed_dict(type(entry)) is _sentinel:
                 try:
-                    result = entry.__dict__[attr]
+                    result = type.__dict__['__dict__'].__get__(entry)[attr]
                     get = _check_class(type(result), '__get__')
                     if get is not _sentinel:
                         raise CannotEval
