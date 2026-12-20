@@ -202,3 +202,5 @@ d = {1: 2}
 y = 2
 d[x] = 2
 ```
+
+Comparisons refuse non-standard values nested inside dictionaries, because comparing those values could run user-defined methods. Dictionary membership tests such as `key in mapping` still inspect only keys; identity comparisons do not inspect contents.

@@ -198,8 +198,14 @@ class Evaluator:
             }[op_type]
 
             if op_type not in (ast.Is, ast.IsNot):
-                of_standard_types(left, check_dict_values=False, deep=True)
-                of_standard_types(right, check_dict_values=False, deep=True)
+                of_standard_types(left, check_dict_values=True, deep=True)
+                # Dictionary membership only inspects keys. Other comparisons
+                # can reach values, including dictionaries inside sequences.
+                keys_only = (
+                    op_type in (ast.In, ast.NotIn)
+                    and is_any(type(right), dict, OrderedDict)
+                )
+                of_standard_types(right, check_dict_values=not keys_only, deep=True)
 
             try:
                 result = op_func(left, right)
