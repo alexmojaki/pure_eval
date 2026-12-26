@@ -89,6 +89,8 @@ except CannotEval as e:
     print(e)  # prints CannotEval
 ```
 
+Static attribute lookup reads class namespaces without invoking a metaclass's custom `__getattribute__` method. It still refuses shadowed class dictionaries and arbitrary descriptors rather than executing them.
+
 To find all the expressions that can be evaluated in a tree:
 
 ```python
